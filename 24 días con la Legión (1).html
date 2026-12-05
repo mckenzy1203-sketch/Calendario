@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 días con la Legión</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --gold: #d4bd8e;
+    --gold-strong: #b99a61;
+    --gold-border: #9a8052;
+    --forest-bg: #112a1c;
+    --forest-deep: #09180f;
+    --bg-dark: #111310;
+    --panel-dark: #1d201a;
+    --text-main: #eee8dc;
+    --text-muted: #bcb3a2;
+    --crimson-open: #6b2923;
+    --crimson-dark: #321815;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text-main);
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(ellipse at top, rgba(22, 64, 41, 0.55) 0%, rgba(22, 24, 19, 0.94) 55%, #0d0e0c 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 8px);
+    overflow-x: hidden;
+  }
+
+  header {
+    padding: 32px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .crest-wrap {
+    width: 92px;
+    height: 112px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #1b3f2b 0%, #0d2216 65%, #07140d 100%);
+    border: 1.5px solid #b99a61;
+    padding: 5px;
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.85),
+      0 0 22px rgba(29, 99, 216, 0.2),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .crest-wrap:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.9),
+      0 0 28px rgba(45, 125, 246, 0.34),
+      inset 0 0 0 1px rgba(235, 206, 148, 0.35);
+  }
+
+  .crest-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  h1 {
+    font-size: clamp(24px, 6.5vw, 40px);
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 6px 0 8px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: clamp(15px, 3.6vw, 18px);
+  }
+
+  .intro {
+    max-width: 530px;
+    margin: 18px auto 22px;
+    padding: 0 22px;
+    line-height: 1.8;
+    font-size: 12.5px;
+    color: #d6cebf;
+    letter-spacing: 0.4px;
+  }
+
+  /* Sección de música */
+  .music {
+    margin: 18px auto 24px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .music-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .music button {
+    background: linear-gradient(145deg, #cbb07a, #9e7f47);
+    color: #151410;
+    border: 1px solid #e7cf9e;
+    padding: 13px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .music button.pick-audio-btn {
+    background: rgba(255, 255, 255, 0.04);
+    color: #d4bd8e;
+    border: 1px solid #7c6946;
+    padding: 12px 15px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .music button.pick-audio-btn:hover {
+    border-color: #d4bd8e;
+    color: #f3e7ce;
+    background: rgba(185, 154, 97, 0.14);
+  }
+
+  .music button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(185, 154, 97, 0.28);
+  }
+
+  .music button:active {
+    transform: scale(0.98);
+  }
+
+  .music button.playing {
+    background: linear-gradient(145deg, #2d4c7c, #1a2d4c);
+    color: #f2eadc;
+    border-color: #7da6e0;
+    box-shadow: 0 0 18px rgba(72, 126, 204, 0.45);
+  }
+
+  .music-feedback {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 20px;
+  }
+
+  .equalizer {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 14px;
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+  }
+
+  .equalizer.active {
+    opacity: 1;
+  }
+
+  .equalizer span {
+    width: 3px;
+    height: 4px;
+    background: #7da6e0;
+    border-radius: 2px;
+    transition: height 0.15s ease;
+  }
+
+  .equalizer.active span:nth-child(1) { animation: eqBar 0.65s ease-in-out infinite alternate; }
+  .equalizer.active span:nth-child(2) { animation: eqBar 0.45s ease-in-out 0.15s infinite alternate; }
+  .equalizer.active span:nth-child(3) { animation: eqBar 0.75s ease-in-out 0.05s infinite alternate; }
+  .equalizer.active span:nth-child(4) { animation: eqBar 0.52s ease-in-out 0.25s infinite alternate; }
+  .equalizer.active span:nth-child(5) { animation: eqBar 0.68s ease-in-out 0.1s infinite alternate; }
+
+  @keyframes eqBar {
+    0% { height: 3px; background: #d4bd8e; }
+    100% { height: 14px; background: #6495ed; }
+  }
+
+  #musicStatus {
+    font-size: 11px;
+    color: #c2b69f;
+    letter-spacing: 0.5px;
+  }
+
+  /* Tablero de 24 cajas */
+  .board {
+    width: min(94%, 600px);
+    margin: 24px auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 84px;
+    grid-auto-flow: dense;
+    gap: 11px;
+  }
+
+  .door {
+    position: relative;
+    border: 1px solid #9e814f;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(212, 189, 142, 0.08) 0%, transparent 65%),
+      linear-gradient(155deg, #3b382b 0%, #24261f 52%, #161813 100%);
+    color: #ecdab5;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 12px rgba(212, 189, 142, 0.22);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 240, 205, 0.16),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.25s ease;
+  }
+
+  /* Marco interior doble y remaches tácticos */
+  .door::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(212, 189, 142, 0.24);
+    border-radius: 6px;
+    pointer-events: none;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.22s ease;
+  }
+
+  .door::after {
+    content: "✦";
+    position: absolute;
+    right: 9px;
+    bottom: 7px;
+    font-size: 10px;
+    color: #c8a96e;
+    opacity: 0.85;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  }
+
+  .door .rivet-tl,
+  .door .rivet-tr,
+  .door .rivet-bl {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0dbb0, #7c6338);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .door .rivet-tl { top: 8px; left: 8px; }
+  .door .rivet-tr { top: 8px; right: 8px; }
+  .door .rivet-bl { bottom: 8px; left: 8px; }
+
+  .door:hover {
+    transform: translateY(-3px);
+    border-color: #e6c98e;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(230, 201, 142, 0.16) 0%, transparent 70%),
+      linear-gradient(155deg, #474333 0%, #2b2d24 52%, #191b16 100%);
+    box-shadow:
+      0 10px 22px rgba(0, 0, 0, 0.82),
+      0 0 14px rgba(212, 189, 142, 0.28),
+      inset 0 1px 0 rgba(255, 245, 215, 0.25);
+  }
+
+  .door:hover::before {
+    border-color: rgba(235, 208, 152, 0.5);
+  }
+
+  .door:active {
+    transform: scale(0.97);
+  }
+
+  .door.opened {
+    background:
+      radial-gradient(circle at 50% 25%, rgba(217, 165, 124, 0.14) 0%, transparent 68%),
+      linear-gradient(155deg, #6e2b25 0%, #441c18 55%, #27110f 100%);
+    border-color: #d9a77e;
+    color: #fff3e0;
+  }
+
+  .door.opened::before {
+    border-color: rgba(232, 199, 150, 0.34);
+  }
+
+  .door.opened::after {
+    content: "❖";
+    color: #ebd09e;
+    font-size: 11px;
+  }
+
+  .door .door-num {
+    line-height: 1;
+    z-index: 1;
+  }
+
+  .door .door-tag {
+    font-size: 9px;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(12, 14, 11, 0.45);
+    border: 1px solid rgba(185, 154, 97, 0.25);
+    letter-spacing: 1.5px;
+    color: #cbb994;
+    z-index: 1;
+  }
+
+  .door.opened .door-tag {
+    background: rgba(25, 10, 8, 0.55);
+    border-color: rgba(232, 199, 150, 0.42);
+    color: #f0d4ae;
+  }
+
+  .wide { grid-column: span 2; }
+  .tall { grid-row: span 2; }
+  .big  { grid-column: span 2; grid-row: span 2; font-size: 28px; }
+  .big .door-tag { font-size: 10px; padding: 3px 9px; margin-top: 8px; }
+
+  .door:focus-visible,
+  .music button:focus-visible,
+  .close:focus-visible,
+  .reset-btn:focus-visible {
+    outline: 2px solid #ecd098;
+    outline-offset: 2px;
+  }
+
+  /* Barra de progreso y reinicio discreto */
+  .progress {
+    margin: 24px auto 12px;
+    color: #cbb992;
+    font-size: 12px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .reset-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #6b5b3e;
+    color: #b5a994;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    padding: 5px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .reset-btn:hover {
+    border-color: #c7a76c;
+    color: #efe1c6;
+    background: rgba(185, 154, 97, 0.12);
+  }
+
+  footer {
+    padding: 24px 16px 42px;
+    color: #a99d87;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 7, 6, 0.88);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal.show {
+    display: flex;
+  }
+
+  .panel {
+    width: min(100%, 440px);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: linear-gradient(155deg, #2d3027, #151713);
+    border: 1px solid var(--gold-strong);
+    border-radius: 12px;
+    padding: 22px 20px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: panelAppear 0.25s ease-out;
+  }
+
+  @keyframes panelAppear {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-crest {
+    width: 60px;
+    height: 74px;
+    margin: 0 auto 8px;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #1b3f2b 0%, #0c2015 85%);
+    border: 1px solid #b99a61;
+    padding: 3px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.75);
+  }
+
+  .modal-crest svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .day-badge {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b7a37e;
+    margin-bottom: 4px;
+  }
+
+  #character {
+    font-size: clamp(20px, 5vw, 24px);
+    font-weight: 700;
+    color: #e3c790;
+    margin: 4px 0 12px;
+    letter-spacing: 1px;
+  }
+
+  .portrait-wrap {
+    width: 100%;
+    min-height: 255px;
+    margin: 10px auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1d201a 0%, #0e100d 100%);
+    border: 1px solid #756344;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .portrait {
+    width: 100%;
+    height: 255px;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Tarjeta de respaldo cuando falla imagen externa */
+  .fallback-card {
+    width: 100%;
+    min-height: 255px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background:
+      radial-gradient(circle at 50% 40%, #163a26 0%, #0b1c12 72%, #07110b 100%);
+  }
+
+  .fallback-card .fallback-crest {
+    width: 102px;
+    height: 124px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #1b3f2b 0%, #0c2015 88%);
+    border: 1.5px solid #b99a61;
+    padding: 4px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
+  }
+
+  .fallback-card .fallback-crest svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .fallback-card .fallback-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #e6f2eb;
+  }
+
+  .fallback-card .fallback-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #b7c9be;
+  }
+
+  #message {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16.5px, 4vw, 18.5px);
+    line-height: 1.72;
+    color: #f1ece1;
+    padding: 0 4px;
+  }
+
+  .note {
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    color: #9c9383;
+    margin-top: 16px;
+  }
+
+  .close {
+    margin-top: 20px;
+    padding: 10px 26px;
+    background: rgba(185, 154, 97, 0.1);
+    border: 1px solid var(--gold-strong);
+    border-radius: 6px;
+    color: #ead7b0;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  @media (max-width: 420px) {
+    .board {
+      grid-auto-rows: 74px;
+      gap: 8px;
+    }
+    .door {
+      font-size: 19px;
+      border-radius: 8px;
+    }
+    .big {
+      font-size: 24px;
+    }
+    .door .door-tag {
+      font-size: 8px;
+      padding: 2px 5px;
+      letter-spacing: 1.1px;
+    }
+    .portrait-wrap, .portrait, .fallback-card {
+      min-height: 220px;
+      height: 220px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Escudo heráldico nítido y simétrico de las Alas de la Libertad -->
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <defs>
+    <!-- Fondo verde bosque del escudo -->
+    <radialGradient id="legionForestGrad" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#1e4b32"/>
+      <stop offset="60%" stop-color="#133120"/>
+      <stop offset="100%" stop-color="#091a10"/>
+    </radialGradient>
+
+    <!-- Interior metálico oscuro del blasón -->
+    <linearGradient id="shieldCoreDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2421"/>
+      <stop offset="50%" stop-color="#111513"/>
+      <stop offset="100%" stop-color="#080a09"/>
+    </linearGradient>
+
+    <!-- Borde metálico plateado envejecido -->
+    <linearGradient id="metallicEdgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f7fa"/>
+      <stop offset="30%" stop-color="#c6d0d9"/>
+      <stop offset="65%" stop-color="#8b96a1"/>
+      <stop offset="100%" stop-color="#e3e9ef"/>
+    </linearGradient>
+
+    <!-- Ribete interior bronce/dorado sutil -->
+    <linearGradient id="innerGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8be8a"/>
+      <stop offset="50%" stop-color="#9c7e49"/>
+      <stop offset="100%" stop-color="#cbb07a"/>
+    </linearGradient>
+
+    <!-- Ala izquierda: Azul cobalto / real vibrante -->
+    <linearGradient id="cobaltWingGrad" x1="15%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#2e7cf6"/>
+      <stop offset="48%" stop-color="#1d63d8"/>
+      <stop offset="100%" stop-color="#0f3d91"/>
+    </linearGradient>
+
+    <!-- Ala derecha y cola: Blanco marfil / plateado nítido -->
+    <linearGradient id="crispWhiteWingGrad" x1="10%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#cfd8e3"/>
+    </linearGradient>
+
+    <!-- Sombra suave para dar profundidad real a las alas -->
+    <filter id="wingDepthShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.68"/>
+    </filter>
+
+    <symbol id="wings-of-freedom" viewBox="0 0 140 170">
+      <!-- Fondo verde bosque con esquinas redondeadas -->
+      <rect x="0" y="0" width="140" height="170" rx="10" fill="url(#legionForestGrad)"/>
+
+      <!-- Cuerpo principal del escudo heráldico -->
+      <path d="M22 23 L70 14 L118 23 L118 93 C118 125 96 146 70 158 C44 146 22 125 22 93 Z"
+            fill="url(#shieldCoreDark)" stroke="url(#metallicEdgeGrad)" stroke-width="3.6"
+            stroke-linejoin="round"/>
+
+      <!-- Borde interior doble en tono dorado/bronce sutil -->
+      <path d="M26.5 27 L70 19 L113.5 27 L113.5 92 C113.5 121.5 93.5 141 70 152.5 C46.5 141 26.5 121.5 26.5 92 Z"
+            fill="none" stroke="url(#innerGoldTrim)" stroke-width="1.2" opacity="0.8"/>
+
+      <!-- División heráldica en cruz sutil -->
+      <g stroke="url(#metallicEdgeGrad)" stroke-linecap="round" opacity="0.32">
+        <line x1="70" y1="20" x2="70" y2="151" stroke-width="1.6"/>
+        <line x1="27" y1="84" x2="113" y2="84" stroke-width="1.5"/>
+      </g>
+
+      <!-- Grupo simétrico de las Alas de la Libertad con profundidad -->
+      <g filter="url(#wingDepthShadow)">
+        <!-- ALA IZQUIERDA (Azul cobalto / real vibrante) -->
+        <g fill="url(#cobaltWingGrad)" stroke="#0a2559" stroke-width="1.15" stroke-linejoin="round">
+          <!-- Pluma 1 (superior) -->
+          <path d="M68.5 47 C53 26 34 14 20 11 C23 26 31 38 43 46.5 L68.5 55.5 Z"/>
+          <!-- Pluma 2 -->
+          <path d="M68.5 57.5 C49 41 30 31.5 15.5 29.5 C21 43 30.5 53 44 59.5 L68.5 66.5 Z"/>
+          <!-- Pluma 3 -->
+          <path d="M68.5 68 C48 55.5 29.5 48.5 16 48.5 C22.5 61 33 69.5 46.5 74 L68.5 78 Z"/>
+          <!-- Pluma 4 -->
+          <path d="M68.5 79.5 C49 70.5 31.5 66.5 19.5 68.5 C26 79 36.5 85.5 49 88.5 L68.5 89.5 Z"/>
+          <!-- Pluma 5 -->
+          <path d="M68.5 91 C51 85 35.5 84 25 88 C32 96.5 41.5 101 53 102 L68.5 101 Z"/>
+          <!-- Pluma 6 (inferior) -->
+          <path d="M68.5 102 C54 99 41.5 100 33 105 C39.5 111.5 48 114.5 57.5 114 L68.5 111 Z"/>
+        </g>
+
+        <!-- Nervaduras internas sutiles en el ala azul -->
+        <g stroke="#68a6ff" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.45">
+          <path d="M27 17 L61 48"/>
+          <path d="M22 34 L61 59"/>
+          <path d="M22 52 L61 70"/>
+          <path d="M25 71 L61 81"/>
+          <path d="M30 89 L61 92"/>
+        </g>
+
+        <!-- ALA DERECHA (Blanco marfil / plateado superpuesta al centro) -->
+        <g fill="url(#crispWhiteWingGrad)" stroke="#7c8996" stroke-width="1.15" stroke-linejoin="round">
+          <!-- Pluma 1 (superior) -->
+          <path d="M71.5 47 C87 26 106 14 120 11 C117 26 109 38 97 46.5 L71.5 55.5 Z"/>
+          <!-- Pluma 2 -->
+          <path d="M71.5 57.5 C91 41 110 31.5 124.5 29.5 C119 43 109.5 53 96 59.5 L71.5 66.5 Z"/>
+          <!-- Pluma 3 -->
+          <path d="M71.5 68 C92 55.5 110.5 48.5 124 48.5 C117.5 61 107 69.5 93.5 74 L71.5 78 Z"/>
+          <!-- Pluma 4 -->
+          <path d="M71.5 79.5 C91 70.5 108.5 66.5 120.5 68.5 C114 79 103.5 85.5 91 88.5 L71.5 89.5 Z"/>
+          <!-- Pluma 5 -->
+          <path d="M71.5 91 C89 85 104.5 84 115 88 C108 96.5 98.5 101 87 102 L71.5 101 Z"/>
+          <!-- Pluma 6 (inferior) -->
+          <path d="M71.5 102 C86 99 98.5 100 107 105 C100.5 111.5 92 114.5 82.5 114 L71.5 111 Z"/>
+        </g>
+
+        <!-- Nervaduras internas en el ala blanca -->
+        <g stroke="#9aa6b2" stroke-width="0.95" stroke-linecap="round" fill="none" opacity="0.55">
+          <path d="M113 17 L79 48"/>
+          <path d="M118 34 L79 59"/>
+          <path d="M118 52 L79 70"/>
+          <path d="M115 71 L79 81"/>
+          <path d="M110 89 L79 92"/>
+        </g>
+
+        <!-- COLA INFERIOR CRUZADA (Blanco marfil / plateado con detalle azul inferior) -->
+        <g stroke-linejoin="round">
+          <!-- Pluma inferior izquierda -->
+          <path d="M68.5 109 L42 138 L32 145 L50 136 L70 116 Z"
+                fill="url(#crispWhiteWingGrad)" stroke="#7c8996" stroke-width="1.1"/>
+          <!-- Pluma inferior derecha -->
+          <path d="M71.5 109 L98 138 L108 145 L90 136 L70 116 Z"
+                fill="url(#crispWhiteWingGrad)" stroke="#7c8996" stroke-width="1.1"/>
+          <!-- Punta cruzada inferior con acento azul cobalto -->
+          <path d="M89 128 L113 147 L99 140 L83 129 Z"
+                fill="url(#cobaltWingGrad)" stroke="#0a2559" stroke-width="0.95"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="crest-wrap" aria-hidden="true">
+    <svg viewBox="0 0 140 170"><use href="#wings-of-freedom"/></svg>
+  </div>
+  <h1>24 DÍAS CON LA LEGIÓN</h1>
+  <div class="subtitle">Una misión especial · Attack on Titan</div>
+</header>
+
+<p class="intro">
+  Soldado, has sido convocado a una expedición especial más allá de los muros.
+  Abre cada caja del archivo y escucha las palabras de quienes caminan a tu lado.
+  Veinticuatro días, veinticuatro promesas.
+  <br><br>¿Dedicarás tu corazón?
+</p>
+
+<div class="music">
+  <div class="music-controls">
+    <button id="musicButton" type="button" onclick="toggleMusic()">♫ ACTIVAR MÚSICA DE LA LEGIÓN</button>
+    <button id="pickAudioButton" class="pick-audio-btn" type="button" onclick="triggerAudioPicker()">📂 ELEGIR AUDIO</button>
+  </div>
+  <input id="audioFileInput" type="file" accept="audio/*" style="display:none" onchange="handleAudioFile(event)">
+  <div class="music-feedback">
+    <div class="equalizer" id="equalizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div id="musicStatus" role="status" aria-live="polite">La banda sonora de tu misión</div>
+  </div>
+  <audio id="opening" loop preload="metadata">
+    <source src="opening-aot.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<main>
+  <div class="board" id="board" role="group" aria-label="Tablero de 24 cajas de misión"></div>
+  <div class="progress">
+    <span id="progress" role="status" aria-live="polite">CAJAS ABIERTAS: 0 / 24</span>
+    <button id="resetButton" class="reset-btn" type="button" onclick="resetProgress()">REINICIAR</button>
+  </div>
+</main>
+
+<footer>
+  «Dedica tu corazón · Shinzou wo Sasageyo»
+  <br>Una pequeña expedición creada para alguien especial.
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="character" aria-describedby="message" onclick="outsideClose(event)">
+  <div class="panel">
+    <div class="modal-crest" aria-hidden="true">
+      <svg viewBox="0 0 140 170"><use href="#wings-of-freedom"/></svg>
+    </div>
+    <div class="day-badge" id="dayBadge">EXPEDICIÓN · DÍA 01</div>
+    <div id="character"></div>
+    <div class="portrait-wrap" id="portraitWrap"></div>
+    <div id="message"></div>
+    <div class="note">CUERPO DE EXPLORACIÓN · ARCHIVO CONFIDENCIAL</div>
+    <button id="closeModalBtn" class="close" type="button" onclick="closeModal()">REGRESAR AL TABLERO</button>
+  </div>
+</div>
+
+<script>
+const base = "https://shingeki-no-kyojin.fandom.com/es/wiki/Especial:FilePath/";
+
+const surprises = [
+  {
+    name: "Levi Ackerman",
+    file: "Levi Ackerman (Anime).png",
+    message: "Tsk… deja de darle tantas vueltas a lo que no puedes controlar. Limpia el desastre que tengas enfrente, toma una decisión y avanza sin arrepentirte. Yo me encargo de cubrirte la espalda, soldado."
+  },
+  {
+    name: "Mikasa Ackerman",
+    file: "Mikasa Ackerman (anime).png",
+    message: "Este mundo puede ser cruel, pero incluso en medio de la tormenta existen personas que se vuelven hogar. Siempre que sientas que te faltan fuerzas, recuerda que no estás peleando solo."
+  },
+  {
+    name: "Armin Arlert",
+    file: "Armin Arlert.png",
+    message: "Quien no es capaz de abandonar nada, jamás podrá cambiar nada… pero tú ya diste el paso más difícil al atreverte a mirar más allá de los muros. Confía en tu mente; el océano siempre espera al final del camino."
+  },
+  {
+    name: "Sasha Braus",
+    file: "Sasha Blouse (anime).png",
+    message: "¡Oye, soldado! Antes de salir a salvar la humanidad, asegúrate de comer algo delicioso y disfrutar las pequeñas alegrías del día. ¡Una buena comida puede devolverle el alma a cualquiera, te lo juro!"
+  },
+  {
+    name: "Annie Leonhart",
+    file: "Annie anime.png",
+    message: "No tienes que cargar con las expectativas de todo el mundo sobre los hombros. A veces la decisión más valiente es detenerte un momento, tomar aire y proteger tu propia paz."
+  },
+  {
+    name: "Hange Zoë",
+    file: "Hanji Zoe (Anime).png",
+    message: "¡Qué maravilla verte aquí! Nunca apagues esa chispa de curiosidad que llevas dentro. Incluso en los días más oscuros, descubrir algo nuevo puede encender la esperanza de toda la humanidad."
+  },
+  {
+    name: "Eren Yeager",
+    file: "Eren Jaeger - Anime.png",
+    message: "Naciste libre en este mundo. No permitas que el miedo ni las dudas de otros te encierren tras una muralla invisible. Sigue avanzando, paso a paso, hasta alcanzar lo que realmente deseas."
+  },
+  {
+    name: "Erwin Smith",
+    file: "Erwin Smith 825 (anime).png",
+    message: "Nadie puede ver con certeza qué hay más allá de la niebla hasta que da el primer paso. Cada esfuerzo silencioso que haces hoy construye el significado de tu victoria mañana. ¡Dedica tu corazón!"
+  },
+  {
+    name: "Jean Kirstein",
+    file: "Jean HD.png",
+    message: "No hace falta haber nacido héroe para convertirse en alguien en quien los demás confían. Lo que realmente importa es que, incluso cuando tienes miedo, decides quedarte y hacer lo correcto."
+  },
+  {
+    name: "Connie Springer",
+    file: "Conny Springer.png",
+    message: "¡Eh, ánimos arriba! Pase lo que pase ahí fuera, promete que nunca perderás las ganas de reírte con ganas. A veces una buena broma entre compañeros es el mejor escudo contra los días grises."
+  },
+  {
+    name: "Historia Reiss",
+    file: "Historia Reiss (anime).png",
+    message: "No viniste a este mundo para vivir el papel que otros escribieron para ti. Levanta la frente, acepta quién eres con orgullo y escribe tu propia historia con tus propias manos."
+  },
+  {
+    name: "Ymir",
+    file: "Ymir (Anime).png",
+    message: "Deja de disculparte por existir y deja de vivir solo para agradar a los demás. Si vas a luchar por algo, que sea por una vida que puedas mirar de frente y llamar tuya."
+  },
+  {
+    name: "Reiner Braun",
+    file: "Reiner Braun 850 (anime).png",
+    message: "Sé lo pesado que es intentar ser el pilar fuerte para todos cuando por dentro estás agotado. Permítete bajar la guardia hoy; incluso el escudo más resistente merece descansar."
+  },
+  {
+    name: "Bertholdt Hoover",
+    file: "Bertholdt anime.png",
+    message: "A veces guardamos en silencio lo que más importa por temor a equivocarnos. No tengas miedo de decir lo que sientes; tu voz tiene más valor del que imaginas."
+  },
+  {
+    name: "Marco Bott",
+    file: "Marco Bodt - Anime.png",
+    message: "Ser amable y escuchar a los demás nunca será una debilidad. Muchas veces, tu forma tranquila de acompañar a alguien es exactamente lo que le permite seguir en pie."
+  },
+  {
+    name: "Petra Ral",
+    file: "Petra Ral - Anime.png",
+    message: "Confía en quienes caminan contigo y atesora cada momento compartido. Incluso cuando los caminos se vuelven difíciles, los buenos recuerdos siguen iluminando la marcha."
+  },
+  {
+    name: "Moblit Berner",
+    file: "Moblit anime.png",
+    message: "Siempre estás pendiente de que todo salga bien y de cuidar a los demás, pero recuerda: tu bienestar también es prioridad en esta misión. ¡Cuídate un poco hoy, por favor!"
+  },
+  {
+    name: "Kenny Ackerman",
+    file: "Kenny Ackerman (anime).png",
+    message: "Todos en este mundo necesitan embriagarse de algún sueño para seguir adelante. Encuentra aquello que te hace sentir vivo de verdad y no dejes que nadie te lo arrebate."
+  },
+  {
+    name: "Gabi Braun",
+    file: "Gabi Braun (Anime).png",
+    message: "Equivocarse no es el final del camino; lo que te define es tener el valor de abrir los ojos, aprender y elegir ser mejor de lo que eras ayer."
+  },
+  {
+    name: "Falco Grice",
+    file: "Falco Grice (Anime).png",
+    message: "Incluso en medio del caos, un gesto sincero de cuidado puede cambiarlo todo. Nunca dudes de lo mucho que significan tus buenas intenciones para quienes te rodean."
+  },
+  {
+    name: "Pieck Finger",
+    file: "Pieck Finger (Anime).png",
+    message: "No siempre gana quien corre más rápido. A veces observar con calma, conservar tu energía y esperar el momento oportuno es la estrategia más inteligente."
+  },
+  {
+    name: "Porco Galliard",
+    file: "Porco Galliard (Anime).png",
+    message: "No dejes que el orgullo te nuble la vista ni te impida pedir ayuda cuando hace falta. Reconocer lo que de verdad importa es señal de carácter, no de derrota."
+  },
+  {
+    name: "Onyankopon",
+    file: "Onyankopon (Anime).png",
+    message: "El mundo es inmenso, diverso y está lleno de maravillas que aún no conoces. Nunca dejes que una sola experiencia difícil te robe las ganas de seguir explorándolo."
+  },
+  {
+    name: "La Legión de Reconocimiento",
+    file: "Survey Corps.png",
+    message: "¡Misión cumplida, soldado! Has abierto las 24 puertas del archivo. Más allá de cualquier muro, recuerda que siempre habrá alas dispuestas a impulsarte y motivos para sonreír. ¡Shinzou wo Sasageyo!"
+  }
+];
+
+const sizes = [
+  "big", "tall", "", "wide", "",
+  "tall", "wide", "", "big", "",
+  "wide", "tall", "", "", "big",
+  "", "wide", "tall", "", "wide",
+  "big", "", "tall", "wide"
+];
+
+const STORAGE_KEY = "legion_24_dias_opened_v1";
+const board = document.getElementById("board");
+const opened = new Set(loadOpened());
+const doorButtons = [];
+let lastFocusedElement = null;
+
+function loadOpened() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(n => Number.isInteger(n) && n >= 0 && n < surprises.length);
+  } catch (_e) {
+    return [];
+  }
+}
+
+function saveOpened() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+  } catch (_e) {}
+}
+
+function updateProgressUI() {
+  document.getElementById("progress").textContent =
+    `CAJAS ABIERTAS: ${opened.size} / 24`;
+  doorButtons.forEach((btn, idx) => {
+    const isOpened = opened.has(idx);
+    btn.classList.toggle("opened", isOpened);
+    const labelSpan = btn.querySelector(".door-tag");
+    if (labelSpan) {
+      labelSpan.textContent = isOpened ? "LEÍDO" : "ABRIR";
+    }
+  });
+}
+
+surprises.forEach((item, index) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  const isOpened = opened.has(index);
+  btn.className = `door ${sizes[index]} ${isOpened ? "opened" : ""}`.trim();
+  const dayNum = (index + 1).toString().padStart(2, "0");
+  btn.setAttribute("aria-label", `Caja ${dayNum}: ${item.name}`);
+  btn.innerHTML = `
+    <span class="rivet-tl" aria-hidden="true"></span>
+    <span class="rivet-tr" aria-hidden="true"></span>
+    <span class="rivet-bl" aria-hidden="true"></span>
+    <span class="door-num">${dayNum}</span>
+    <span class="door-tag">${isOpened ? "LEÍDO" : "ABRIR"}</span>
+  `;
+  btn.addEventListener("click", () => openDoor(index, btn));
+  board.appendChild(btn);
+  doorButtons.push(btn);
+});
+
+updateProgressUI();
+
+function renderFallbackPortrait(characterName) {
+  const wrap = document.getElementById("portraitWrap");
+  wrap.innerHTML = "";
+
+  const card = document.createElement("div");
+  card.className = "fallback-card";
+  card.setAttribute("role", "img");
+  card.setAttribute("aria-label", `Insignia de las Alas de la Libertad para ${characterName}`);
+
+  const crestDiv = document.createElement("div");
+  crestDiv.className = "fallback-crest";
+  crestDiv.innerHTML = `<svg viewBox="0 0 140 170"><use href="#wings-of-freedom"/></svg>`;
+
+  const nameDiv = document.createElement("div");
+  nameDiv.className = "fallback-name";
+  nameDiv.textContent = characterName.toUpperCase();
+
+  const subDiv = document.createElement("div");
+  subDiv.className = "fallback-sub";
+  subDiv.textContent = "Alas de la Libertad · Registro Oficial del Cuerpo de Exploración";
+
+  card.append(crestDiv, nameDiv, subDiv);
+  wrap.appendChild(card);
+}
+
+function renderPortraitImage(item) {
+  const wrap = document.getElementById("portraitWrap");
+  wrap.innerHTML = "";
+
+  const img = document.createElement("img");
+  img.id = "portrait";
+  img.className = "portrait";
+  img.alt = `Retrato de ${item.name}`;
+  img.onerror = () => {
+    renderFallbackPortrait(item.name);
+  };
+  img.src = base + encodeURIComponent(item.file);
+  wrap.appendChild(img);
+}
+
+function openDoor(index, button) {
+  const item = surprises[index];
+  lastFocusedElement = button || document.activeElement;
+
+  const dayNum = (index + 1).toString().padStart(2, "0");
+  document.getElementById("dayBadge").textContent = `EXPEDICIÓN · DÍA ${dayNum}`;
+  document.getElementById("character").textContent = item.name;
+  document.getElementById("message").textContent = item.message;
+  renderPortraitImage(item);
+
+  const modal = document.getElementById("modal");
+  modal.classList.add("show");
+
+  if (!opened.has(index)) {
+    opened.add(index);
+    saveOpened();
+    updateProgressUI();
+  }
+
+  setTimeout(() => {
+    document.getElementById("closeModalBtn").focus();
+  }, 0);
+}
+
+function closeModal() {
+  const modal = document.getElementById("modal");
+  modal.classList.remove("show");
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
+}
+
+function outsideClose(event) {
+  if (event.target.id === "modal") {
+    closeModal();
+  }
+}
+
+function resetProgress() {
+  opened.clear();
+  saveOpened();
+  updateProgressUI();
+}
+
+document.addEventListener("keydown", (event) => {
+  const modal = document.getElementById("modal");
+  if (!modal.classList.contains("show")) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeModal();
+    return;
+  }
+
+  if (event.key === "Tab") {
+    const focusable = modal.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+/* =========================================================
+   MOTOR DE MÚSICA ÉPICA (MP3 + SINTETIZADOR ORQUESTAL WEB AUDIO)
+   ========================================================= */
+const audio = document.getElementById("opening");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+const equalizer = document.getElementById("equalizer");
+const audioFileInput = document.getElementById("audioFileInput");
+
+let customAudioUrl = null;
+let customTrackName = null;
+let orchCtx = null;
+let orchTimer = null;
+let orchPlaying = false;
+let orchStep = 0;
+let masterGain = null;
+
+// Progresión épica en Re menor / Si bemol / Fa / Do / La7 inspirada en la épica de AoT
+const chordProgression = [
+  { bass: 73.42,  arp: [293.66, 349.23, 440.00, 587.33], lead: 587.33 }, // Dm
+  { bass: 58.27,  arp: [233.08, 293.66, 349.23, 466.16], lead: 523.25 }, // Bb
+  { bass: 87.31,  arp: [261.63, 349.23, 440.00, 523.25], lead: 440.00 }, // F
+  { bass: 65.41,  arp: [261.63, 329.63, 392.00, 523.25], lead: 392.00 }, // C
+  { bass: 73.42,  arp: [293.66, 349.23, 440.00, 587.33], lead: 440.00 }, // Dm
+  { bass: 58.27,  arp: [233.08, 293.66, 349.23, 466.16], lead: 466.16 }, // Bb
+  { bass: 49.00,  arp: [196.00, 293.66, 392.00, 466.16], lead: 392.00 }, // Gm
+  { bass: 55.00,  arp: [220.00, 277.18, 329.63, 440.00], lead: 440.00 }  // A7
+];
+
+function triggerOrchestralStep() {
+  if (!orchPlaying || !orchCtx || !masterGain) return;
+
+  const now = orchCtx.currentTime;
+  const barIndex = Math.floor(orchStep / 8) % chordProgression.length;
+  const subStep = orchStep % 8;
+  const chord = chordProgression[barIndex];
+
+  // 1. Bajo orquestal / metales graves en tiempo 0 y 4
+  if (subStep === 0 || subStep === 4) {
+    const bassOsc = orchCtx.createOscillator();
+    const bassSub = orchCtx.createOscillator();
+    const bassFilter = orchCtx.createBiquadFilter();
+    const bassGain = orchCtx.createGain();
+
+    bassOsc.type = "sawtooth";
+    bassOsc.frequency.setValueAtTime(chord.bass, now);
+    bassSub.type = "sine";
+    bassSub.frequency.setValueAtTime(chord.bass * 0.5, now);
+
+    bassFilter.type = "lowpass";
+    bassFilter.frequency.setValueAtTime(subStep === 0 ? 420 : 300, now);
+    bassFilter.frequency.exponentialRampToValueAtTime(160, now + 0.9);
+
+    const peak = subStep === 0 ? 0.22 : 0.14;
+    bassGain.gain.setValueAtTime(0.0001, now);
+    bassGain.gain.linearRampToValueAtTime(peak, now + 0.06);
+    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+
+    bassOsc.connect(bassFilter);
+    bassSub.connect(bassFilter);
+    bassFilter.connect(bassGain);
+    bassGain.connect(masterGain);
+
+    bassOsc.start(now);
+    bassSub.start(now);
+    bassOsc.stop(now + 1.1);
+    bassSub.stop(now + 1.1);
+  }
+
+  // 2. Arpegio dramático de cuerdas staccato en cada corchea
+  const arpFreq = chord.arp[subStep % chord.arp.length] * (subStep >= 4 ? 1 : 0.5);
+  const strOsc1 = orchCtx.createOscillator();
+  const strOsc2 = orchCtx.createOscillator();
+  const strFilter = orchCtx.createBiquadFilter();
+  const strGain = orchCtx.createGain();
+
+  strOsc1.type = "sawtooth";
+  strOsc1.frequency.setValueAtTime(arpFreq, now);
+  strOsc2.type = "triangle";
+  strOsc2.frequency.setValueAtTime(arpFreq * 1.004, now); // ligero desafinado coral
+
+  strFilter.type = "bandpass";
+  strFilter.frequency.setValueAtTime(1150, now);
+  strFilter.Q.setValueAtTime(1.4, now);
+
+  strGain.gain.setValueAtTime(0.0001, now);
+  strGain.gain.linearRampToValueAtTime(0.085, now + 0.025);
+  strGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+
+  strOsc1.connect(strFilter);
+  strOsc2.connect(strFilter);
+  strFilter.connect(strGain);
+  strGain.connect(masterGain);
+
+  strOsc1.start(now);
+  strOsc2.start(now);
+  strOsc1.stop(now + 0.28);
+  strOsc2.stop(now + 0.28);
+
+  // 3. Melodía heroica de trompas/cuerdas agudas en tiempos 0, 3 y 6
+  if (subStep === 0 || subStep === 3 || subStep === 6) {
+    const leadMult = subStep === 3 ? 1.12246 : (subStep === 6 ? 0.8909 : 1);
+    const leadFreq = chord.lead * leadMult;
+    const dur = subStep === 0 ? 0.72 : 0.48;
+
+    const leadOsc = orchCtx.createOscillator();
+    const leadFilter = orchCtx.createBiquadFilter();
+    const leadGain = orchCtx.createGain();
+
+    leadOsc.type = "triangle";
+    leadOsc.frequency.setValueAtTime(leadFreq, now);
+
+    leadFilter.type = "lowpass";
+    leadFilter.frequency.setValueAtTime(1800, now);
+
+    leadGain.gain.setValueAtTime(0.0001, now);
+    leadGain.gain.linearRampToValueAtTime(0.11, now + 0.08);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    leadOsc.connect(leadFilter);
+    leadFilter.connect(leadGain);
+    leadGain.connect(masterGain);
+
+    leadOsc.start(now);
+    leadOsc.stop(now + dur + 0.05);
+  }
+
+  // 4. Timbal / percusión épica sutil en 0, 4 y 7
+  if (subStep === 0 || subStep === 4 || subStep === 7) {
+    const drumOsc = orchCtx.createOscillator();
+    const drumGain = orchCtx.createGain();
+
+    drumOsc.type = "sine";
+    const startPitch = subStep === 0 ? 115 : 88;
+    drumOsc.frequency.setValueAtTime(startPitch, now);
+    drumOsc.frequency.exponentialRampToValueAtTime(34, now + 0.22);
+
+    const drumVol = subStep === 0 ? 0.24 : (subStep === 4 ? 0.16 : 0.11);
+    drumGain.gain.setValueAtTime(drumVol, now);
+    drumGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+    drumOsc.connect(drumGain);
+    drumGain.connect(masterGain);
+
+    drumOsc.start(now);
+    drumOsc.stop(now + 0.27);
+  }
+
+  orchStep++;
+}
+
+function startOrchestralSynth() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) {
+    throw new Error("Web Audio API no soportada");
+  }
+  if (!orchCtx) {
+    orchCtx = new AudioCtx();
+    masterGain = orchCtx.createGain();
+    masterGain.gain.setValueAtTime(0.65, orchCtx.currentTime);
+    masterGain.connect(orchCtx.destination);
+  }
+  if (orchCtx.state === "suspended") {
+    orchCtx.resume();
+  }
+  if (orchTimer) {
+    clearInterval(orchTimer);
+  }
+
+  orchPlaying = true;
+  orchStep = 0;
+  triggerOrchestralStep();
+  orchTimer = setInterval(triggerOrchestralStep, 260);
+}
+
+function stopOrchestralSynth() {
+  orchPlaying = false;
+  if (orchTimer) {
+    clearInterval(orchTimer);
+    orchTimer = null;
+  }
+}
+
+function setMusicUI(playing, statusText, buttonText) {
+  musicButton.classList.toggle("playing", playing);
+  equalizer.classList.toggle("active", playing);
+  musicButton.textContent = buttonText;
+  musicStatus.textContent = statusText;
+}
+
+function triggerAudioPicker() {
+  audioFileInput.click();
+}
+
+async function handleAudioFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  if (customAudioUrl) {
+    URL.revokeObjectURL(customAudioUrl);
+  }
+
+  customAudioUrl = URL.createObjectURL(file);
+  customTrackName = file.name;
+
+  stopOrchestralSynth();
+  audio.pause();
+  audio.src = customAudioUrl;
+  audio.load();
+
+  try {
+    await audio.play();
+    setMusicUI(true, `Reproduciendo: ${customTrackName}`, "❚❚ PAUSAR MÚSICA DE LA LEGIÓN");
+  } catch (_err) {
+    setMusicUI(false, `Audio cargado (${customTrackName}). Pulsa activar para reproducir.`, "♫ ACTIVAR MÚSICA DE LA LEGIÓN");
+  }
+
+  event.target.value = "";
+}
+
+async function toggleMusic() {
+  const currentlyPlaying = !audio.paused || orchPlaying;
+
+  if (!currentlyPlaying) {
+    try {
+      await audio.play();
+      stopOrchestralSynth();
+      const label = customTrackName
+        ? `Reproduciendo: ${customTrackName}`
+        : "Reproduciendo pista de la Legión (opening-aot.mp3)";
+      setMusicUI(true, label, "❚❚ PAUSAR MÚSICA DE LA LEGIÓN");
+    } catch (_err) {
+      try {
+        startOrchestralSynth();
+        setMusicUI(true, "Orquesta de la Legión en vivo · Modo épico activo", "❚❚ PAUSAR MÚSICA DE LA LEGIÓN");
+      } catch (_synthErr) {
+        setMusicUI(false, "No se pudo iniciar el audio en este navegador.", "♫ ACTIVAR MÚSICA DE LA LEGIÓN");
+      }
+    }
+  } else {
+    audio.pause();
+    stopOrchestralSynth();
+    setMusicUI(false, "Música en pausa · Lista para continuar la expedición", "♫ ACTIVAR MÚSICA DE LA LEGIÓN");
+  }
+}
+</script>
+
+</body>
+</html>
