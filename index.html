@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 días con la Legión</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#d4bd8e;--gold-strong:#b99a61;--gold-border:#9a8052;--bg-dark:#111310;--text-main:#eee8dc;--text-muted:#bcb3a2}
+body{margin:0;min-height:100vh;color:var(--text-main);font-family:'Cinzel',serif;text-align:center;background-color:var(--bg-dark);background-image:radial-gradient(ellipse at top,rgba(22,64,41,.55) 0%,rgba(22,24,19,.94) 55%,#0d0e0c 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0px,rgba(255,255,255,.012) 2px,transparent 2px,transparent 8px);overflow-x:hidden}
+header{padding:32px 16px 10px;display:flex;flex-direction:column;align-items:center}
+.crest-wrap{width:92px;height:112px;margin-bottom:12px;border-radius:14px;background:linear-gradient(160deg,#1b3f2b 0%,#0d2216 65%,#07140d 100%);border:1.5px solid #b99a61;padding:5px;box-shadow:0 10px 26px rgba(0,0,0,.85),0 0 22px rgba(29,99,216,.2),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .35s ease,box-shadow .35s ease}
+.crest-wrap:hover{transform:translateY(-2px) scale(1.04)}
+.crest-wrap svg{width:100%;height:100%;display:block}
+h1{font-size:clamp(24px,6.5vw,40px);color:var(--gold);letter-spacing:3px;margin:6px 0 8px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.subtitle{font-family:'Playfair Display',serif;font-style:italic;color:var(--text-muted);font-size:clamp(15px,3.6vw,18px)}
+.intro{max-width:530px;margin:18px auto 22px;padding:0 22px;line-height:1.8;font-size:12.5px;color:#d6cebf;letter-spacing:.4px}
+.music{margin:18px auto 24px;padding:0 16px;display:flex;flex-direction:column;align-items:center}
+.music-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.music button{background:linear-gradient(145deg,#cbb07a,#9e7f47);color:#151410;border:1px solid #e7cf9e;padding:13px 22px;font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:1.5px;border-radius:6px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.55);transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.music button:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(185,154,97,.28)}
+.music button:active{transform:scale(.98)}
+.music button.playing{background:linear-gradient(145deg,#2d4c7c,#1a2d4c);color:#f2eadc;border-color:#7da6e0;box-shadow:0 0 18px rgba(72,126,204,.45)}
+.music-feedback{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:20px}
+.equalizer{display:inline-flex;align-items:flex-end;gap:3px;height:14px;opacity:.35;transition:opacity .3s ease}
+.equalizer.active{opacity:1}
+.equalizer span{width:3px;height:4px;background:#7da6e0;border-radius:2px}
+.equalizer.active span:nth-child(1){animation:eqBar .65s ease-in-out infinite alternate}
+.equalizer.active span:nth-child(2){animation:eqBar .45s ease-in-out .15s infinite alternate}
+.equalizer.active span:nth-child(3){animation:eqBar .75s ease-in-out .05s infinite alternate}
+.equalizer.active span:nth-child(4){animation:eqBar .52s ease-in-out .25s infinite alternate}
+.equalizer.active span:nth-child(5){animation:eqBar .68s ease-in-out .1s infinite alternate}
+@keyframes eqBar{0%{height:3px;background:#d4bd8e}100%{height:14px;background:#6495ed}}
+#musicStatus{font-size:11px;color:#c2b69f;letter-spacing:.5px}
+.board{width:min(94%,600px);margin:24px auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px;grid-auto-flow:dense;gap:11px}
+.door{position:relative;border:1px solid #9e814f;border-radius:10px;background:radial-gradient(circle at 50% 25%,rgba(212,189,142,.08) 0%,transparent 65%),linear-gradient(155deg,#3b382b 0%,#24261f 52%,#161813 100%);color:#ecdab5;font-family:'Cinzel',serif;font-size:22px;font-weight:700;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 12px rgba(212,189,142,.22);box-shadow:0 6px 16px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,240,205,.16),inset 0 -3px 8px rgba(0,0,0,.55);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .25s ease}
+.door::before{content:"";position:absolute;inset:4px;border:1px solid rgba(212,189,142,.24);border-radius:6px;pointer-events:none;box-shadow:inset 0 0 10px rgba(0,0,0,.45)}
+.door::after{content:"✦";position:absolute;right:9px;bottom:7px;font-size:10px;color:#c8a96e;opacity:.85}
+.door .rivet-tl,.door .rivet-tr,.door .rivet-bl{position:absolute;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0dbb0,#7c6338);box-shadow:0 1px 2px rgba(0,0,0,.85);pointer-events:none;opacity:.8}
+.door .rivet-tl{top:8px;left:8px}.door .rivet-tr{top:8px;right:8px}.door .rivet-bl{bottom:8px;left:8px}
+.door:hover{transform:translateY(-3px);border-color:#e6c98e;background:radial-gradient(circle at 50% 25%,rgba(230,201,142,.16) 0%,transparent 70%),linear-gradient(155deg,#474333 0%,#2b2d24 52%,#191b16 100%);box-shadow:0 10px 22px rgba(0,0,0,.82),0 0 14px rgba(212,189,142,.28),inset 0 1px 0 rgba(255,245,215,.25)}
+.door:hover::before{border-color:rgba(235,208,152,.5)}
+.door:active{transform:scale(.97)}
+.door.opened{background:radial-gradient(circle at 50% 25%,rgba(217,165,124,.14) 0%,transparent 68%),linear-gradient(155deg,#6e2b25 0%,#441c18 55%,#27110f 100%);border-color:#d9a77e;color:#fff3e0}
+.door.opened::before{border-color:rgba(232,199,150,.34)}
+.door.opened::after{content:"❖";color:#ebd09e;font-size:11px}
+.door .door-num{line-height:1;z-index:1}
+.door .door-tag{font-size:9px;font-weight:600;display:inline-block;margin-top:6px;padding:2px 7px;border-radius:3px;background:rgba(12,14,11,.45);border:1px solid rgba(185,154,97,.25);letter-spacing:1.5px;color:#cbb994;z-index:1}
+.door.opened .door-tag{background:rgba(25,10,8,.55);border-color:rgba(232,199,150,.42);color:#f0d4ae}
+.wide{grid-column:span 2}.tall{grid-row:span 2}.big{grid-column:span 2;grid-row:span 2;font-size:28px}.big .door-tag{font-size:10px;padding:3px 9px;margin-top:8px}
+.door:focus-visible,.music button:focus-visible,.close:focus-visible,.reset-btn:focus-visible{outline:2px solid #ecd098;outline-offset:2px}
+.progress{margin:24px auto 12px;color:#cbb992;font-size:12px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 16px}
+.reset-btn{background:rgba(255,255,255,.03);border:1px solid #6b5b3e;color:#b5a994;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.2px;padding:5px 11px;border-radius:5px;cursor:pointer;transition:all .2s ease}
+.reset-btn:hover{border-color:#c7a76c;color:#efe1c6;background:rgba(185,154,97,.12)}
+footer{padding:24px 16px 42px;color:#a99d87;font-family:'Playfair Display',serif;font-style:italic;font-size:14px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(6,7,6,.88);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.panel{width:min(100%,440px);max-height:92vh;overflow-y:auto;background:linear-gradient(155deg,#2d3027,#151713);border:1px solid var(--gold-strong);border-radius:12px;padding:22px 20px;box-shadow:0 12px 45px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.08);animation:panelAppear .25s ease-out}
+@keyframes panelAppear{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-crest{width:60px;height:74px;margin:0 auto 8px;border-radius:10px;background:linear-gradient(160deg,#1b3f2b 0%,#0c2015 85%);border:1px solid #b99a61;padding:3px;box-shadow:0 5px 14px rgba(0,0,0,.75)}
+.modal-crest svg{width:100%;height:100%;display:block}
+.day-badge{font-size:10px;letter-spacing:2px;color:#b7a37e;margin-bottom:4px}
+#character{font-size:clamp(20px,5vw,24px);font-weight:700;color:#e3c790;margin:4px 0 12px;letter-spacing:1px}
+.portrait-wrap{width:100%;min-height:255px;margin:10px auto 16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#1d201a 0%,#0e100d 100%);border:1px solid #756344;border-radius:8px;overflow:hidden}
+.portrait{width:100%;height:255px;object-fit:contain;display:block}
+.fallback-card{width:100%;min-height:255px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 40%,#163a26 0%,#0b1c12 72%,#07110b 100%)}
+.fallback-card .fallback-crest{width:102px;height:124px;border-radius:12px;background:linear-gradient(160deg,#1b3f2b 0%,#0c2015 88%);border:1.5px solid #b99a61;padding:4px;box-shadow:0 8px 20px rgba(0,0,0,.85)}
+.fallback-card .fallback-crest svg{width:100%;height:100%;display:block}
+.fallback-card .fallback-name{font-size:14px;font-weight:700;letter-spacing:1.5px;color:#e6f2eb}
+.fallback-card .fallback-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:#b7c9be}
+#message{font-family:'Playfair Display',serif;font-size:clamp(16.5px,4vw,18.5px);line-height:1.72;color:#f1ece1;padding:0 4px}
+.note{font-size:9.5px;letter-spacing:1.5px;color:#9c9383;margin-top:16px}
+.close{margin-top:20px;padding:10px 26px;background:rgba(185,154,97,.1);border:1px solid var(--gold-strong);border-radius:6px;color:#ead7b0;font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:1.5px;cursor:pointer;transition:background .2s ease,transform .15s ease}
+@media(max-width:420px){.board{grid-auto-rows:74px;gap:8px}.door{font-size:19px;border-radius:8px}.big{font-size:24px}.door .door-tag{font-size:8px;padding:2px 5px;letter-spacing:1.1px}.portrait-wrap,.portrait,.fallback-card{min-height:220px;height:220px}}
+</style>
+</head>
+
+<body>
+
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+<defs>
+<radialGradient id="legionForestGrad" cx="50%" cy="38%" r="68%">
+<stop offset="0%" stop-color="#1e4b32"/>
+<stop offset="60%" stop-color="#133120"/>
+<stop offset="100%" stop-color="#091a10"/>
+</radialGradient>
+<linearGradient id="shieldCoreDark" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#1e2421"/>
+<stop offset="50%" stop-color="#111513"/>
+<stop offset="100%" stop-color="#080a09"/>
+</linearGradient>
+<linearGradient id="metallicEdgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#f5f7fa"/>
+<stop offset="30%" stop-color="#c6d0d9"/>
+<stop offset="65%" stop-color="#8b96a1"/>
+<stop offset="100%" stop-color="#e3e9ef"/>
+</linearGradient>
+<linearGradient id="innerGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#d8be8a"/>
+<stop offset="50%" stop-color="#9c7e49"/>
+<stop offset="100%" stop-color="#cbb07a"/>
+</linearGradient>
+<linearGradient id="cobaltWingGrad" x1="15%" y1="0%" x2="90%" y2="100%">
+<stop offset="0%" stop-color="#2e7cf6"/>
+<stop offset="48%" stop-color="#1d63d8"/>
+<stop offset="100%" stop-color="#0f3d91"/>
+</linearGradient>
+<linearGradient id="crispWhiteWingGrad" x1="10%" y1="0%" x2="85%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="55%" stop-color="#f4f7fb"/>
+<stop offset="100%" stop-color="#cfd8e3"/>
+</linearGradient>
+<filter id="wingDepthShadow" x="-15%" y="-15%" width="130%" height="130%">
+<feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.68"/>
+</filter>
+<symbol id="wings-of-freedom" viewBox="0 0 140 170">
+<rect x="0" y="0" width="140" height="170" rx="10" fill="url(#legionForestGrad)"/>
+<path d="M22 23 L70 14 L118 23 L118 93 C118 125 96 146 70 158 C44 146 22 125 22 93 Z" fill="url(#shieldCoreDark)" stroke="url(#metallicEdgeGrad)" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M26.5 27 L70 19 L113.5 27 L113.5 92 C113.5 121.5 93.5 141 70 152.5 C46.5 141 26.5 121.5 26.5 92 Z" fill="none" stroke="url(#innerGoldTrim)" stroke-width="1.2" opacity="0.8"/>
+<g stroke="url(#metallicEdgeGrad)" stroke-linecap="round" opacity="0.32">
+<line x1="70" y1="20" x2="70" y2="151" stroke-width="1.6"/>
+<line x1="27" y1="84" x2="113" y2="84" stroke-width="1.5"/>
+</g>
+<g filter="url(#wingDepthShadow)">
+<g fill="url(#cobaltWingGrad)" stroke="#0a2559" stroke-width="1.15" stroke-linejoin="round">
+<path d="M68.5 47 C53 26 34 14 20 11 C23 26 31 38 43 46.5 L68.5 55.5 Z"/>
+<path d="M68.5 57.5 C49 41 30 31.5 15.5 29.5 C21 43 30.5 53 44 59.5 L68.5 66.5 Z"/>
+<path d="M68.5 68 C48 55.5 29.5 48.5 16 48.5 C22.5 61 33 69.5 46.5 74 L68.5 78 Z"/>
+<path d="M68.5 79.5 C49 70.5 31.5 66.5 19.5 68.5 C26 79 36.5 85.5 49 88.5 L68.5 89.5 Z"/>
+<path d="M68.5 91 C51 85 35.5 84 25 88 C32 96.5 41.5 101 53 102 L68.5 101 Z"/>
+<path d="M68.5 102 C54 99 41.5 100 33 105 C39.5 111.5 48 114.5 57.5 114 L68.5 111 Z"/>
+</g>
+<g stroke="#68a6ff" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.45">
+<path d="M27 17 L61 48"/><path d="M22 34 L61 59"/><path d="M22 52 L61 70"/><path d="M25 71 L61 81"/><path d="M30 89 L61 92"/>
+</g>
+<g fill="url(#crispWhiteWingGrad)" stroke="#7c8996" stroke-width="1.15" stroke-linejoin="round">
+<path d="M71.5 47 C87 26 106 14 120 11 C117 26 109 38 97 46.5 L71.5 55.5 Z"/>
+<path d="M71.5 57.5 C91 41 110 31.5 124.5 29.5 C119 43 109.5 53 96 59.5 L71.5 66.5 Z"/>
+<path d="M71.5 68 C92 55.5 110.5 48.5 124 48.5 C117.5 61 107 69.5 93.5 74 L71.5 78 Z"/>
+<path d="M71.5 79.5 C91 70.5 108.5 66.5 120.5 68.5 C114 79 103.5 85.5 91 88.5 L71.5 89.5 Z"/>
+<path d="M71.5 91 C89 85 104.5 84 115 88 C108 96.5 98.5 101 87 102 L71.5 101 Z"/>
+<path d="M71.5 102 C86 99 98.5 100 107 105 C100.5 111.5 92 114.5 82.5 114 L71.5 111 Z"/>
+</g>
+<g stroke="#9aa6b2" stroke-width="0.95" stroke-linecap="round" fill="none" opacity="0.55">
+<path d="M113 17 L79 48"/><path d="M118 34 L79 59"/><path d="M118 52 L79 70"/><path d="M115 71 L79 81"/><path d="M110 89 L79 92"/>
+</g>
+<g stroke-linejoin="round">
+<path d="M68.5 109 L42 138 L32 145 L50 136 L70 116 Z" fill="url(#crispWhiteWingGrad)" stroke="#7c8996" stroke-width="1.1"/>
+<path d="M71.5 109 L98 138 L108 145 L90 136 L70 116 Z" fill="url(#crispWhiteWingGrad)" stroke="#7c8996" stroke-width="1.1"/>
+<path d="M89 128 L113 147 L99 140 L83 129 Z" fill="url(#cobaltWingGrad)" stroke="#0a2559" stroke-width="0.95"/>
+</g>
+</g>
+</symbol>
+</defs>
+</svg>
+
+<header>
+<div class="crest-wrap" aria-hidden="true">
+<svg viewBox="0 0 140 170"><use href="#wings-of-freedom"/></svg>
+</div>
+<h1>24 DÍAS CON LA LEGIÓN</h1>
+<div class="subtitle">Una misión especial · Attack on Titan</div>
+</header>
+
+<p class="intro">
+Soldado, has sido convocado a una expedición especial más allá de los muros.
+Abre cada caja del archivo y escucha las palabras de quienes caminan a tu lado.
+Veinticuatro días, veinticuatro promesas.
+<br><br>¿Dedicarás tu corazón?
+</p>
+
+<div class="music">
+<div class="music-controls">
+<button id="musicButton" type="button" onclick="toggleMusic()">♫ ACTIVAR MÚSICA DE LA LEGIÓN</button>
+</div>
+<div class="music-feedback">
+<div class="equalizer" id="equalizer" aria-hidden="true">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<div id="musicStatus" role="status" aria-live="polite">La banda sonora de tu misión</div>
+</div>
+<audio id="opening" loop preload="metadata">
+<source src="opening-aot.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<main>
+<div class="board" id="board" role="group" aria-label="Tablero de 24 cajas de misión"></div>
+<div class="progress">
+<span id="progress" role="status" aria-live="polite">CAJAS ABIERTAS: 0 / 24</span>
+<button id="resetButton" class="reset-btn" type="button" onclick="resetProgress()">REINICIAR</button>
+</div>
+</main>
+
+<footer>
+«Dedica tu corazón · Shinzou wo Sasageyo»
+<br>Una pequeña expedición creada para alguien especial.
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="character" aria-describedby="message" onclick="outsideClose(event)">
+<div class="panel">
+<div class="modal-crest" aria-hidden="true">
+<svg viewBox="0 0 140 170"><use href="#wings-of-freedom"/></svg>
+</div>
+<div class="day-badge" id="dayBadge">EXPEDICIÓN · DÍA 01</div>
+<div id="character"></div>
+<div class="portrait-wrap" id="portraitWrap"></div>
+<div id="message"></div>
+<div class="note">CUERPO DE EXPLORACIÓN · ARCHIVO CONFIDENCIAL</div>
+<button id="closeModalBtn" class="close" type="button" onclick="closeModal()">REGRESAR AL TABLERO</button>
+</div>
+</div>
+
+<script>
+const base = "https://shingeki-no-kyojin.fandom.com/es/wiki/Especial:FilePath/";
+
+const surprises = [
+{
+name:"Levi Ackerman",
+file:"Levi Ackerman (Anime).png",
+message:"Tsk… ¿otra vez despierto a estas horas? No me importa qué excusa tengas, pero dormir también forma parte de una misión. Así que deja el teléfono, recoge esa taza y descansa. No pienso rescatarte por tropezarte de sueño, tonto."
+},
+{
+name:"Mikasa Ackerman",
+file:"Mikasa Ackerman (anime).png",
+message:"No tienes que demostrar tu fuerza todo el tiempo. Incluso quienes protegen a los demás necesitan que alguien los cuide. Si hoy el camino pesa demasiado, respira y recuerda que no estás solo."
+},
+{
+name:"Armin Arlert",
+file:"Armin Arlert.png",
+message:"Siempre hay algo más allá de los muros, aunque todavía no puedas verlo. No pierdas esa curiosidad que te lleva a imaginar otros mundos y hacer preguntas. A veces, una idea pequeña abre el camino hacia algo inmenso."
+},
+{
+name:"Sasha Braus",
+file:"Sasha Blouse (anime).png",
+message:"¡¡¡SOLDADO!!! ¡Alto ahí! Antes de cualquier expedición necesito saber algo: ¿hay patatas? ¡No me importa si es hervida, asada o recién sacada de la tierra, una misión importante no empieza sin patatas! Y si tienes algo rico, podemos… eh… compartirlo. ¡Compartirlo!"
+},
+{
+name:"Annie Leonhart",
+file:"Annie anime.png",
+message:"No tienes que explicar cada silencio ni aceptar todas las expectativas de los demás. Tómate tu espacio, decide a tu ritmo y no confundas estar solo un rato con estar abandonado. Tu tranquilidad también merece ser protegida."
+},
+{
+name:"Hange Zoë",
+file:"Hanji Zoe (Anime).png",
+message:"¡Esto es fascinante! Nunca sabes qué descubrimiento te espera si sigues haciendo preguntas. Conserva esa curiosidad, prueba cosas nuevas y no tengas miedo de entusiasmarte. ¡El mundo es demasiado interesante para mirarlo siempre desde el mismo lugar!"
+},
+{
+name:"Eren Yeager",
+file:"Eren Jaeger - Anime.png",
+message:"No dejes que el miedo decida por ti. Si hay algo que de verdad quieres alcanzar, avanza hacia ello con determinación. Puede que el camino sea difícil, pero cada paso que eliges dar también es una forma de libertad."
+},
+{
+name:"Erwin Smith",
+file:"Erwin Smith 825 (anime).png",
+message:"Un gran objetivo no se alcanza en un solo día. Se construye con decisiones pequeñas, disciplina y el valor de continuar incluso cuando no hay garantías. No subestimes lo que puedes lograr si mantienes tu propósito."
+},
+{
+name:"Jean Kirstein",
+file:"Jean HD.png",
+message:"No hace falta ser el más valiente para hacer lo correcto. Tener miedo es normal; lo importante es pensar con claridad y no abandonar a quienes cuentan contigo. Y tampoco olvides cuidar de ti mismo."
+},
+{
+name:"Connie Springer",
+file:"Conny Springer.png",
+message:"¡Oye! No todo puede ser una misión seria. A veces toca reírse, hacer alguna tontería y disfrutar el momento con los compañeros. No permitas que los problemas te roben esa parte de ti."
+},
+{
+name:"Historia Reiss",
+file:"Historia Reiss (anime).png",
+message:"Tu vida te pertenece. No tienes que convertirte en lo que otros esperan ni vivir buscando su aprobación. Elige tu propio camino, incluso si al principio cuesta, y recuerda que mereces ser feliz por quien eres."
+},
+{
+name:"Ymir",
+file:"Ymir (Anime).png",
+message:"Deja de vivir intentando complacer a todo el mundo. Sé sincero contigo mismo, defiende lo que quieres y no te disculpes por ocupar tu lugar en este mundo. Si vas a luchar, que sea también por ti."
+},
+{
+name:"Reiner Braun",
+file:"Reiner Braun 850 (anime).png",
+message:"Ser fuerte no significa soportarlo todo en silencio. Incluso quien parece capaz de cargar con el mundo necesita detenerse, descansar y pedir ayuda. No tienes que ser el escudo de todos cada día."
+},
+{
+name:"Bertholdt Hoover",
+file:"Bertholdt anime.png",
+message:"No guardes siempre tus pensamientos por miedo a incomodar. A veces decir lo que sientes requiere más valor que cualquier batalla. Tu voz importa, aunque la pronuncies bajito."
+},
+{
+name:"Marco Bott",
+file:"Marco Bodt - Anime.png",
+message:"La bondad no siempre hace ruido, pero deja huellas profundas. Escuchar, acompañar y tratar bien a los demás puede parecer pequeño, aunque a veces sea justo lo que alguien necesita para seguir adelante."
+},
+{
+name:"Petra Ral",
+file:"Petra Ral - Anime.png",
+message:"Una buena escuadra se construye con confianza, respeto y pequeños gestos de cuidado. Valora a las personas que marchan a tu lado, pero recuerda que tú también mereces recibir ese mismo cariño."
+},
+{
+name:"Moblit Berner",
+file:"Moblit anime.png",
+message:"Antes de lanzarte a otra aventura, respira y comprueba que todo esté en orden. Cuidar de los demás es importante, pero no olvides incluirte en esa lista. ¡Y por favor, intenta que esta misión no termine en otro experimento explosivo!"
+},
+{
+name:"Kenny Ackerman",
+file:"Kenny Ackerman (anime).png",
+message:"Cada persona persigue algo que le da sentido a su existencia. Puede ser un sueño, una meta o alguien a quien proteger. Descubre qué es lo que te mueve y ten el valor de mirarlo de frente."
+},
+{
+name:"Gabi Braun",
+file:"Gabi Braun (Anime).png",
+files:["Gabi Braun (Anime).png","Gabi_Braun_(Anime).png"],
+message:"¡Oye, soy la mejor! Obvio que soy la mejor, ¿acaso lo dudabas? Nadie apunta mejor que yo, nadie corre mejor que yo y nadie hace todo tan bien como yo… ¡porque soy la mejor! Si no te gusta, mala suerte, ¡soy la mejor y punto!"
+},
+{
+name:"Falco Grice",
+file:"Falco Grice (Anime).png",
+message:"No hace falta hacer grandes gestos para demostrar que te importa alguien. A veces basta con estar presente, escuchar y ofrecer una mano. No pierdas esa forma tan tuya de cuidar a los demás."
+},
+{
+name:"Pieck Finger",
+file:"Pieck_Finger_(Anime)_character_image.png",
+files:["Pieck_Finger_(Anime)_character_image.png","Pieck Finger (Anime) character image.png","Pieck Finger (Anime).png","Pieck_Finger_(Anime).png"],
+message:"No siempre gana quien corre más rápido. A veces observar con calma, conservar tu energía y esperar el momento oportuno es la estrategia más inteligente. No subestimes lo que puedes conseguir con paciencia y una buena lectura de la situación."
+},
+{
+name:"Porco Galliard",
+file:"Porco Galliard (Anime).png",
+files:["Porco Galliard (Anime).png","Porco_Galliard_(Anime).png","Porco Galliard (anime).png","Porco_Galliard_(anime).png"],
+message:"No conviertas cada desafío en una competencia contra los demás. Tienes tu propio valor, incluso cuando alguien destaca más o las cosas no salen como esperabas. Aprende, levanta la cabeza y sigue adelante."
+},
+{
+name:"Onyankopon",
+file:"Onyankopon (Anime).png",
+message:"El mundo es mucho más grande que cualquier muro. Está lleno de lugares, culturas y personas que todavía puedes conocer. Mantén la curiosidad y no dejes que las dificultades apaguen tus ganas de descubrirlo."
+},
+{
+name:"La Legión de Reconocimiento",
+file:"Survey Corps.png",
+message:"¡¡¡MISIÓN CUMPLIDA, SOLDADO!!! Has abierto las 24 puertas del archivo. Que nunca te falten motivos para seguir explorando, personas con quienes compartir el camino y sueños más grandes que cualquier muro. ¡Shinzou wo Sasageyo!"
+}
+];
+
+const sizes = [
+"big","tall","","wide","",
+"tall","wide","","big","",
+"wide","tall","","","big",
+"","wide","tall","","wide",
+"big","","tall","wide"
+];
+
+const STORAGE_KEY="legion_24_dias_opened_v1";
+const board=document.getElementById("board");
+const opened=new Set(loadOpened());
+const doorButtons=[];
+let lastFocusedElement=null;
+
+function loadOpened(){
+try{
+const raw=localStorage.getItem(STORAGE_KEY);
+if(!raw)return[];
+const parsed=JSON.parse(raw);
+if(!Array.isArray(parsed))return[];
+return parsed.filter(n=>Number.isInteger(n)&&n>=0&&n<surprises.length);
+}catch(e){return[]}
+}
+
+function saveOpened(){
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...opened]))}catch(e){}
+}
+
+function updateProgressUI(){
+document.getElementById("progress").textContent=`CAJAS ABIERTAS: ${opened.size} / 24`;
+doorButtons.forEach((btn,idx)=>{
+const isOpened=opened.has(idx);
+btn.classList.toggle("opened",isOpened);
+const label=btn.querySelector(".door-tag");
+if(label)label.textContent=isOpened?"LEÍDO":"ABRIR";
+});
+}
+
+surprises.forEach((item,index)=>{
+const btn=document.createElement("button");
+btn.type="button";
+const isOpened=opened.has(index);
+btn.className=`door ${sizes[index]} ${isOpened?"opened":""}`.trim();
+const dayNum=(index+1).toString().padStart(2,"0");
+btn.setAttribute("aria-label",`Caja ${dayNum}: ${item.name}`);
+btn.innerHTML=`
+<span class="rivet-tl" aria-hidden="true"></span>
+<span class="rivet-tr" aria-hidden="true"></span>
+<span class="rivet-bl" aria-hidden="true"></span>
+<span class="door-num">${dayNum}</span>
+<span class="door-tag">${isOpened?"LEÍDO":"ABRIR"}</span>
+`;
+btn.addEventListener("click",()=>openDoor(index,btn));
+board.appendChild(btn);
+doorButtons.push(btn);
+});
+
+updateProgressUI();
+
+function renderFallbackPortrait(characterName){
+const wrap=document.getElementById("portraitWrap");
+wrap.innerHTML="";
+const card=document.createElement("div");
+card.className="fallback-card";
+card.setAttribute("role","img");
+card.setAttribute("aria-label",`Insignia de las Alas de la Libertad para ${characterName}`);
+const crestDiv=document.createElement("div");
+crestDiv.className="fallback-crest";
+crestDiv.innerHTML=`<svg viewBox="0 0 140 170"><use href="#wings-of-freedom"/></svg>`;
+const nameDiv=document.createElement("div");
+nameDiv.className="fallback-name";
+nameDiv.textContent=characterName.toUpperCase();
+const subDiv=document.createElement("div");
+subDiv.className="fallback-sub";
+subDiv.textContent="Alas de la Libertad · Registro Oficial del Cuerpo de Exploración";
+card.append(crestDiv,nameDiv,subDiv);
+wrap.appendChild(card);
+}
+
+function resolveCandidateUrl(candidate){
+if(candidate.startsWith("https://")||candidate.startsWith("data:"))return candidate;
+if(candidate.includes("%"))return base+candidate;
+return base+encodeURIComponent(candidate);
+}
+
+function renderPortraitImage(item){
+const wrap=document.getElementById("portraitWrap");
+wrap.innerHTML="";
+const candidates=Array.isArray(item.files)&&item.files.length?item.files:[item.file];
+let attempt=0;
+const img=document.createElement("img");
+img.className="portrait";
+img.alt=`Retrato de ${item.name}`;
+img.onerror=()=>{
+attempt++;
+if(attempt<candidates.length){
+img.src=resolveCandidateUrl(candidates[attempt]);
+}else{
+renderFallbackPortrait(item.name);
+}
+};
+img.src=resolveCandidateUrl(candidates[0]);
+wrap.appendChild(img);
+}
+
+function openDoor(index,button){
+const item=surprises[index];
+lastFocusedElement=button||document.activeElement;
+const dayNum=(index+1).toString().padStart(2,"0");
+document.getElementById("dayBadge").textContent=`EXPEDICIÓN · DÍA ${dayNum}`;
+document.getElementById("character").textContent=item.name;
+document.getElementById("message").textContent=item.message;
+renderPortraitImage(item);
+document.getElementById("modal").classList.add("show");
+if(!opened.has(index)){
+opened.add(index);
+saveOpened();
+updateProgressUI();
+}
+setTimeout(()=>document.getElementById("closeModalBtn").focus(),0);
+}
+
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+if(lastFocusedElement&&typeof lastFocusedElement.focus==="function"){
+lastFocusedElement.focus();
+lastFocusedElement=null;
+}
+}
+
+function outsideClose(event){
+if(event.target.id==="modal")closeModal();
+}
+
+function resetProgress(){
+opened.clear();
+saveOpened();
+updateProgressUI();
+}
+
+document.addEventListener("keydown",event=>{
+const modal=document.getElementById("modal");
+if(!modal.classList.contains("show"))return;
+if(event.key==="Escape"){
+event.preventDefault();
+closeModal();
+return;
+}
+if(event.key==="Tab"){
+const focusable=modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+if(!focusable.length)return;
+const first=focusable[0];
+const last=focusable[focusable.length-1];
+if(event.shiftKey&&document.activeElement===first){
+event.preventDefault();
+last.focus();
+}else if(!event.shiftKey&&document.activeElement===last){
+event.preventDefault();
+first.focus();
+}
+}
+});
+
+/* MOTOR DE MÚSICA */
+const audio=document.getElementById("opening");
+const musicButton=document.getElementById("musicButton");
+const musicStatus=document.getElementById("musicStatus");
+const equalizer=document.getElementById("equalizer");
+let orchCtx=null;
+let orchTimer=null;
+let orchPlaying=false;
+let orchStep=0;
+let masterGain=null;
+
+const chordProgression=[
+{bass:73.42,arp:[293.66,349.23,440,587.33],lead:587.33},
+{bass:58.27,arp:[233.08,293.66,349.23,466.16],lead:523.25},
+{bass:87.31,arp:[261.63,349.23,440,523.25],lead:440},
+{bass:65.41,arp:[261.63,329.63,392,523.25],lead:392},
+{bass:73.42,arp:[293.66,349.23,440,587.33],lead:440},
+{bass:58.27,arp:[233.08,293.66,349.23,466.16],lead:466.16},
+{bass:49,arp:[196,293.66,392,466.16],lead:392},
+{bass:55,arp:[220,277.18,329.63,440],lead:440}
+];
+
+function triggerOrchestralStep(){
+if(!orchPlaying||!orchCtx||!masterGain)return;
+const now=orchCtx.currentTime;
+const barIndex=Math.floor(orchStep/8)%chordProgression.length;
+const subStep=orchStep%8;
+const chord=chordProgression[barIndex];
+
+if(subStep===0||subStep===4){
+const bassOsc=orchCtx.createOscillator();
+const bassSub=orchCtx.createOscillator();
+const bassFilter=orchCtx.createBiquadFilter();
+const bassGain=orchCtx.createGain();
+bassOsc.type="sawtooth";
+bassOsc.frequency.setValueAtTime(chord.bass,now);
+bassSub.type="sine";
+bassSub.frequency.setValueAtTime(chord.bass*.5,now);
+bassFilter.type="lowpass";
+bassFilter.frequency.setValueAtTime(subStep===0?420:300,now);
+bassFilter.frequency.exponentialRampToValueAtTime(160,now+.9);
+const peak=subStep===0?.22:.14;
+bassGain.gain.setValueAtTime(.0001,now);
+bassGain.gain.linearRampToValueAtTime(peak,now+.06);
+bassGain.gain.exponentialRampToValueAtTime(.0001,now+1.05);
+bassOsc.connect(bassFilter);
+bassSub.connect(bassFilter);
+bassFilter.connect(bassGain);
+bassGain.connect(masterGain);
+bassOsc.start(now);
+bassSub.start(now);
+bassOsc.stop(now+1.1);
+bassSub.stop(now+1.1);
+}
+
+const arpFreq=chord.arp[subStep%chord.arp.length]*(subStep>=4?1:.5);
+const strOsc1=orchCtx.createOscillator();
+const strOsc2=orchCtx.createOscillator();
+const strFilter=orchCtx.createBiquadFilter();
+const strGain=orchCtx.createGain();
+strOsc1.type="sawtooth";
+strOsc1.frequency.setValueAtTime(arpFreq,now);
+strOsc2.type="triangle";
+strOsc2.frequency.setValueAtTime(arpFreq*1.004,now);
+strFilter.type="bandpass";
+strFilter.frequency.setValueAtTime(1150,now);
+strFilter.Q.setValueAtTime(1.4,now);
+strGain.gain.setValueAtTime(.0001,now);
+strGain.gain.linearRampToValueAtTime(.085,now+.025);
+strGain.gain.exponentialRampToValueAtTime(.0001,now+.26);
+strOsc1.connect(strFilter);
+strOsc2.connect(strFilter);
+strFilter.connect(strGain);
+strGain.connect(masterGain);
+strOsc1.start(now);
+strOsc2.start(now);
+strOsc1.stop(now+.28);
+strOsc2.stop(now+.28);
+
+if(subStep===0||subStep===3||subStep===6){
+const leadMult=subStep===3?1.12246:(subStep===6?.8909:1);
+const leadFreq=chord.lead*leadMult;
+const dur=subStep===0?.72:.48;
+const leadOsc=orchCtx.createOscillator();
+const leadFilter=orchCtx.createBiquadFilter();
+const leadGain=orchCtx.createGain();
+leadOsc.type="triangle";
+leadOsc.frequency.setValueAtTime(leadFreq,now);
+leadFilter.type="lowpass";
+leadFilter.frequency.setValueAtTime(1800,now);
+leadGain.gain.setValueAtTime(.0001,now);
+leadGain.gain.linearRampToValueAtTime(.11,now+.08);
+leadGain.gain.exponentialRampToValueAtTime(.0001,now+dur);
+leadOsc.connect(leadFilter);
+leadFilter.connect(leadGain);
+leadGain.connect(masterGain);
+leadOsc.start(now);
+leadOsc.stop(now+dur+.05);
+}
+
+if(subStep===0||subStep===4||subStep===7){
+const drumOsc=orchCtx.createOscillator();
+const drumGain=orchCtx.createGain();
+drumOsc.type="sine";
+const startPitch=subStep===0?115:88;
+drumOsc.frequency.setValueAtTime(startPitch,now);
+drumOsc.frequency.exponentialRampToValueAtTime(34,now+.22);
+const drumVol=subStep===0?.24:(subStep===4?.16:.11);
+drumGain.gain.setValueAtTime(drumVol,now);
+drumGain.gain.exponentialRampToValueAtTime(.0001,now+.25);
+drumOsc.connect(drumGain);
+drumGain.connect(masterGain);
+drumOsc.start(now);
+drumOsc.stop(now+.27);
+}
+orchStep++;
+}
+
+async function startOrchestralSynth(){
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtx)throw new Error("Web Audio API no soportada");
+if(!orchCtx){
+orchCtx=new AudioCtx();
+masterGain=orchCtx.createGain();
+masterGain.gain.setValueAtTime(.65,orchCtx.currentTime);
+masterGain.connect(orchCtx.destination);
+}
+if(orchCtx.state==="suspended")await orchCtx.resume();
+if(orchTimer)clearInterval(orchTimer);
+orchPlaying=true;
+orchStep=0;
+triggerOrchestralStep();
+orchTimer=setInterval(triggerOrchestralStep,260);
+}
+
+function stopOrchestralSynth(){
+orchPlaying=false;
+if(orchTimer){
+clearInterval(orchTimer);
+orchTimer=null;
+}
+}
+
+function setMusicUI(playing,statusText,buttonText){
+musicButton.classList.toggle("playing",playing);
+equalizer.classList.toggle("active",playing);
+musicButton.textContent=buttonText;
+musicStatus.textContent=statusText;
+}
+
+async function toggleMusic(){
+const currentlyPlaying=!audio.paused||orchPlaying;
+if(!currentlyPlaying){
+try{
+await audio.play();
+stopOrchestralSynth();
+setMusicUI(true,"Reproduciendo pista de la Legión","❚❚ PAUSAR MÚSICA DE LA LEGIÓN");
+}catch(error){
+try{
+await startOrchestralSynth();
+setMusicUI(true,"Orquesta de la Legión en vivo · Modo épico activo","❚❚ PAUSAR MÚSICA DE LA LEGIÓN");
+}catch(synthError){
+setMusicUI(false,"No se pudo iniciar el audio en este navegador.","♫ ACTIVAR MÚSICA DE LA LEGIÓN");
+}
+}
+}else{
+audio.pause();
+stopOrchestralSynth();
+setMusicUI(false,"Música en pausa · Lista para continuar la expedición","♫ ACTIVAR MÚSICA DE LA LEGIÓN");
+}
+}
+
+audio.addEventListener("ended",()=>{
+if(!audio.loop){
+setMusicUI(false,"La música ha terminado.","♫ ACTIVAR MÚSICA DE LA LEGIÓN");
+}
+});
+</script>
+</body>
+</html>
